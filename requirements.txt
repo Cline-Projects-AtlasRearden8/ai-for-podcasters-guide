@@ -1,6 +1,7 @@
 # Core dependencies for local AI podcast production
 openai-whisper
 ffmpeg-python
+torch  # CPU-only wheel: pip install torch --index-url https://download.pytorch.org/whl/cpu
 numpy
 scipy
 soundfile

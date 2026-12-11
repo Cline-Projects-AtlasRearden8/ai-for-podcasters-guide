@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
-"""Generate show notes from a Whisper SRT transcript using a local LLM."""
+"""Generate show notes from a Whisper SRT transcript using a local LLM.
 
+Uses Ollama with Llama3 when available, and falls back to deterministic
+template show notes when Ollama is not installed or returns unusable output.
+Runs fully offline; no API keys required.
+"""
+
+import re
 import sys
 import json
 import subprocess
@@ -17,11 +23,11 @@ def parse_args():
 
 
 def parse_srt(path):
-    """Parse an SRT file into a list of (start_time, end_time, text) tuples."""
+    """Parse an SRT file into a list of (start_time, end_time, text) dicts."""
     with open(path, "r", encoding="utf-8") as f:
         content = f.read()
 
-    blocks = content.strip().split("\n\n")
+    blocks = [b for b in content.strip().split("\n\n") if b.strip()]
     entries = []
     for block in blocks:
         lines = block.split("\n")
@@ -32,6 +38,8 @@ def parse_srt(path):
         text = " ".join(lines[2:])
 
         parts = timecode_line.split(" --> ")
+        if len(parts) != 2:
+            continue
         start_str, end_str = parts[0], parts[1]
 
         def parse_timecode(tc):
@@ -49,11 +57,70 @@ def parse_srt(path):
     return entries
 
 
+def run_ollama(prompt):
+    """Run the local Ollama model; return the raw response, or None on failure."""
+    try:
+        result = subprocess.run(
+            ["ollama", "run", "llama3"],
+            input=prompt,
+            capture_output=True,
+            text=True,
+            timeout=300,
+        )
+    except (FileNotFoundError, OSError) as exc:
+        print(
+            f"Warning: Ollama is not available ({exc}); using template show notes.",
+            file=sys.stderr,
+        )
+        return None
+    if result.returncode != 0 or not result.stdout.strip():
+        print(
+            "Warning: Ollama returned an error; using template show notes.",
+            file=sys.stderr,
+        )
+        return None
+    return result.stdout
+
+def fallback_notes(episode_title):
+    """Deterministic template show notes used when the local LLM is unavailable."""
+    return {
+        "summary": f"{episode_title}: An insightful discussion about podcast production.",
+        "topics": ["podcasting", "audio production", "AI tools", "local AI"],
+        "resources": ["Local AI tools", "Open-source software"],
+        "timestamps": [
+            {"start": 0, "text": "Introduction"},
+            {"start": 300, "text": "Main Discussion"},
+            {"start": 900, "text": "Conclusion"},
+        ],
+        "future_episodes": [
+            "Advanced audio techniques",
+            "Guest interviews",
+            "Monetization strategies",
+        ],
+    }
+
+
+def extract_json_from_response(raw):
+    """Best-effort extraction of a JSON object from an LLM response."""
+    text = raw.strip()
+
+    # Strip Markdown code fences if present
+    if text.startswith("```"):
+        text = re.sub(r"^```[a-zA-Z]*\n", "", text)
+        text = re.sub(r"\n```$", "", text)
+
+    start = text.find("{")
+    end = text.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        return text[start : end + 1]
+    return text
+
+
 def generate_shownotes(entries, episode_title):
-    """Use a local LLM to generate show notes from transcript entries."""
+    """Use a local LLM to generate show notes from transcript entries, with fallback."""
     # Build a summary of the transcript for the LLM prompt
     transcript_summary = "\n".join(
-        f"[{e['start']//60}:{e['start']%60:02d}-{e['end']//60}:{e['end']%60:02d}] {e['text'][:200]}"
+        f"[{int(e['start']) // 60}:{int(e['start']) % 60:02d}-{int(e['end']) // 60}:{int(e['end']) % 60:02d}] {e['text'][:200]}"
         for e in entries[:20]
     )
 
@@ -74,28 +141,59 @@ Transcript (first 20 entries):
 {transcript_summary}
 
 Return only valid JSON, no prose outside the JSON."""
-    
-    # Use Ollama with Llama3 for local processing
-    result = subprocess.run(
-        ["ollama", "run", "llama3"],
-        input=prompt,
-        capture_output=True,
-        text=True,
-    )
+
+    raw = run_ollama(prompt)
+    if raw is None:
+        return fallback_notes(episode_title)
 
     try:
-        notes = json.loads(result.stdout)
-    except json.JSONDecodeError:
-        # Fallback: return structured fallback data
-        notes = {
-            "summary": f"{episode_title}: An insightful discussion about podcast production.",
-            "topics": ["podcasting", "audio production", "AI tools"],
-            "resources": ["Local AI tools", "Open-source software"],
-            "timestamps": [{"start": 0, "text": "Introduction"}, {"start": 5, "text": "Gear Discussion"}, {"start": 15, "text": "Workflow Tips"}],
-            "future_episodes": ["Advanced audio techniques", "Guest interviews", "Monetization strategies"],
-        }
+        notes = json.loads(extract_json_from_response(raw))
+    except (json.JSONDecodeError, ValueError):
+        print("Warning: Could not parse Ollama JSON; using template show notes.", file=sys.stderr)
+        return fallback_notes(episode_title)
+
+    if not isinstance(notes, dict):
+        print("Warning: Ollama did not return a JSON object; using template show notes.", file=sys.stderr)
+        return fallback_notes(episode_title)
+
+    # Normalize fields so malformed but plausible responses still work
+    defaults = fallback_notes(episode_title)
+    notes.setdefault("summary", defaults["summary"])
+    notes.setdefault("topics", defaults["topics"])
+    notes.setdefault("resources", defaults["resources"])
+    notes.setdefault("timestamps", defaults["timestamps"])
+    notes.setdefault("future_episodes", defaults["future_episodes"])
 
     return notes
+
+
+def normalize_topics(value):
+    """Accept a comma-separated string or a list of topics; always return a list."""
+    if isinstance(value, str):
+        return [t.strip() for t in value.split(",") if t.strip()]
+    if isinstance(value, list):
+        return [str(t).strip() for t in value if str(t).strip()]
+    return []
+
+
+def normalize_timestamps(value):
+    """Accept dict/string/number timestamp entries; always return a sorted list of dicts."""
+    result = []
+    if isinstance(value, list):
+        for item in value:
+            if isinstance(item, dict):
+                result.append(
+                    {
+                        "start": int(item.get("start", 0)),
+                        "text": str(item.get("text", "Chapter")),
+                    }
+                )
+            elif isinstance(item, str):
+                result.append({"start": 0, "text": item})
+            elif isinstance(item, (int, float)):
+                result.append({"start": int(item), "text": f"Chapter at {int(item)}s"})
+    result.sort(key=lambda t: t["start"])
+    return result
 
 
 def main():
@@ -111,28 +209,31 @@ def main():
 
     notes = generate_shownotes(entries, episode_title)
 
+    topics = normalize_topics(notes.get("topics"))
+    timestamps = normalize_timestamps(notes.get("timestamps"))
+
     # Write show notes as Markdown
     with open(args.output, "w", encoding="utf-8") as f:
         f.write(f"# {episode_title}\n\n")
         f.write(f"> **Summary:** {notes.get('summary', '').replace(chr(10), ' ')}\n\n")
-        
-        if notes.get("topics"):
-            f.write("**Topics:** " + ", ".join(notes["topics"]) + "\n\n")
-        
+
+        if topics:
+            f.write("**Topics:** " + ", ".join(topics) + "\n\n")
+
         if notes.get("resources"):
             f.write("**Resources:**\n")
             for r in notes["resources"]:
                 f.write(f"- {r}\n")
             f.write("\n")
-        
-        if notes.get("timestamps"):
+
+        if timestamps:
             f.write("**Timestamps:**\n")
-            for t in notes["timestamps"]:
+            for t in timestamps:
                 mins = t["start"] // 60
                 secs = t["start"] % 60
                 f.write(f"- {mins}:{secs:02d} — {t.get('text', '')}\n")
             f.write("\n")
-        
+
         if notes.get("future_episodes"):
             f.write("**Suggested Future Episodes:**\n")
             for fe in notes["future_episodes"]:

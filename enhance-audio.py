@@ -4,11 +4,20 @@
 import sys
 import os
 import argparse
-import numpy as np
-import soundfile as sf
-import torch
-from demucs import pretrained
-from demucs.apply import apply_model
+
+try:
+    import numpy as np
+    import soundfile as sf
+    import torch
+    from demucs import pretrained
+    from demucs.apply import apply_model
+except (ImportError, OSError) as exc:
+    sys.exit(
+        f"ERROR: Missing dependency: {exc}\n"
+        "Install the project dependencies first:\n"
+        "    pip install -r requirements.txt\n"
+        "You also need ffmpeg on your PATH (macOS: brew install ffmpeg; Ubuntu: sudo apt install ffmpeg)."
+    )
 
 
 def main():
