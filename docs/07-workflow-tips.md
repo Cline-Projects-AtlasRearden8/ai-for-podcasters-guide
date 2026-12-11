@@ -106,4 +106,11 @@ Compare: Descript $24/month (~$0.80/episode), professional editor $50-100/episod
 | Static site | `make build` | Generate HTML publishing files |
 | Local LLM | `ollama run llama3` | AI assistant for research, prompts |
 
+## Related Guides
+
+- [Getting Started](./01-getting-started.md) — installation and your first local AI workflow
+- [Recording Enhancement Techniques](./02-enhancement-techniques.md) — noise reduction and vocal isolation
+- [Chapter Markers From Transcript Content](./03-chapter-markers.md) — WebVTT chapter markers
+- [Audience Growth Ideas Using Local AI](./04-audience-growth.md) — SEO and outreach
+
 License: MIT. Copyright (c) 2026 Asdale Dynamics, LLC.

@@ -73,3 +73,8 @@ def draft_outreach_from_transcript(transcript_path, your_name='Podcaster'):
         input=prompt, capture_output=True, text=True)
     print(result.stdout)
 ```
+
+## Related Guides
+
+- [Getting Started](./01-getting-started.md) — installation and your first local AI workflow
+- [Chapter Markers From Transcript Content](./03-chapter-markers.md) — chapter markers that help listeners navigate your episodes

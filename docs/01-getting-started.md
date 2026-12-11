@@ -81,3 +81,10 @@ This generates a static `site/` directory with your episode page, show notes, an
 - `enhanced-episode.mp3` — noise-reduced, vocal-enhanced audio
 - `shownotes.md` — automatically generated show notes with timestamps
 - `site/` — static HTML files ready for publishing
+
+## Related Guides
+
+- [Recording Enhancement Techniques](./02-enhancement-techniques.md) — noise reduction, vocal isolation, and loudness normalization
+- [Chapter Markers From Transcript Content](./03-chapter-markers.md) — WebVTT chapter markers generated from your transcript
+- [Audience Growth Ideas Using Local AI](./04-audience-growth.md) — SEO show notes, outreach, and growth tactics
+- [Workflow Tips for Local AI Podcast Production](./07-workflow-tips.md) — weekly schedule, pitfalls, and cost tracking

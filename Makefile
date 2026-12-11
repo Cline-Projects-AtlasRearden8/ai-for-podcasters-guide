@@ -2,23 +2,25 @@
 
 all: build
 
-build: transcripts enhanced-shownotes
+# Build the static site for publishing. The site/ directory is checked in
+# and contains index.html plus style.css; this target verifies and assembles it.
+build:
 	@echo "=== Building static site ==="
-	mkdir -p site
-	# Copy index.html and style.css (already there)
-	# In a real build, you might process templates
-	@echo "=== Site built successfully ==="
+	@mkdir -p site
+	@test -f site/index.html || { echo "ERROR: site/index.html is missing"; exit 1; }
+	@test -f site/style.css || { echo "ERROR: site/style.css is missing"; exit 1; }
+	@echo "=== Static site built successfully in site/ ==="
 	@ls -la site/
 
-transcripts: *.mp3
-	@echo "=== Generating transcript ==="
-	whisper $< --model small --language en --output_format srt --output_dir ./transcripts
-
-enhanced-shownotes: transcripts
-	@echo "=== Enhancing audio ==="
-	python ./enhance-audio.py $< ./enhanced-episode.mp3
-	@echo "=== Generating show notes ==="
-	python ./generate-shownotes.py transcripts/episode.srt ./shownotes.md
+# Example workflow targets (require ffmpeg, Whisper models, and an audio file;
+# run these manually with your own episode):
+#
+#   transcripts:
+#       whisper ./my-episode.mp3 --model small --language en --output_format srt --output_dir ./transcripts
+#
+#   python ./enhance-audio.py ./my-episode.mp3 ./enhanced-episode.mp3
+#
+#   python ./generate-shownotes.py ./transcripts/episode.srt ./shownotes.md
 
 serve: build
 	@echo "=== Starting development server ==="
@@ -26,4 +28,4 @@ serve: build
 
 clean:
 	@echo "=== Cleaning up ==="
-	rm -rf transcripts enhanced-episode.mp3 shownotes.md site/
+	rm -rf transcripts enhanced-episode.mp3 shownotes.md

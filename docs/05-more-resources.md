@@ -145,6 +145,14 @@ pip install xformers
 # Then your existing code benefits from memory optimization
 ```
 
+## Related Guides
+
+- [Getting Started](./01-getting-started.md) — installation and your first local AI workflow
+- [Recording Enhancement Techniques](./02-enhancement-techniques.md) — noise reduction and vocal isolation
+- [Chapter Markers From Transcript Content](./03-chapter-markers.md) — WebVTT chapter markers
+- [Audience Growth Ideas Using Local AI](./04-audience-growth.md) — SEO and outreach
+- [Workflow Tips for Local AI Podcast Production](./07-workflow-tips.md) — weekly production schedule
+
 ## License and Attribution
 
 All scripts in this guide are MIT License. The Whisper model is by OpenAI. HTDemucs is by Facebook Research. Ollama is by the Ollama team. Llama3 is by Meta.

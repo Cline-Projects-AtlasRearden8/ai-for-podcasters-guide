@@ -2,7 +2,7 @@
 
 A beginner's manual and static HTML site for podcasters who want to use local AI tools for recording enhancement, automated show notes, chapter markers, transcript cleanup, and audience growth — all offline, with no subscriptions and no cloud privacy risks.
 
-## Quick Start
+## Usage — Quick Start
 
 Copy-paste these commands to get the local AI podcast tools running on your machine:
 

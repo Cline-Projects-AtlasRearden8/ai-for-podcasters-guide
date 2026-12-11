@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 *.env
+.pytest_cache/
+.transcripts/
+enhanced-episode.mp3
+shownotes.md

@@ -129,3 +129,8 @@ The `threshold` parameter controls how aggressively the script splits your episo
 - **Lower threshold** (0.3): More, smaller chapters — good for long episodes (90+ minutes)
 
 You can also manually adjust by adding or removing boundaries after the automated run, using the SRT timing as reference.
+
+## Related Guides
+
+- [Getting Started](./01-getting-started.md) — installation and your first local AI workflow
+- [Audience Growth Ideas Using Local AI](./04-audience-growth.md) — use chapters and transcripts to grow your audience

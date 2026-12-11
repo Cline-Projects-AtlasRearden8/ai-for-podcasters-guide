@@ -68,3 +68,8 @@ sf.write("./normalized-episode.wav", normalized_audio, sample_rate)
 ```
 
 Always check True Peak levels after normalization. A safe workflow: target -16 LUFS with true peak no higher than -1 dBTP.
+
+## Related Guides
+
+- [Getting Started](./01-getting-started.md) — installation and your first local AI workflow
+- [Chapter Markers From Transcript Content](./03-chapter-markers.md) — add navigable chapters to your enhanced episodes

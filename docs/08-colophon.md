@@ -12,4 +12,4 @@ This guide was written by Dylan Asdale of Asdale Dynamics, LLC (formed October 2
 
 **Version**: 1.0 — initial publication, December 2026.
 
-**Contact**: dylan@ascaledynamics.com; https://dylanasdale.github.io
+**Contact**: https://dylanasdale.github.io
