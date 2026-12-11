@@ -1,0 +1,13 @@
+Problem: Independent podcasters releasing weekly episodes spend 8-12 hours per episode on manual audio cleanup, transcript editing, show notes composition, and chapter marker placement, causing burnout and inconsistent publishing schedules. For example, a single-episode true crime podcaster recently reported quitting after 6 months because she couldn't keep up with the 10+ hours of post-production work per 30-minute episode.
+
+Who: Hobbyist and independent podcasters (typically 1-3 hosts, weekly schedule) who lack technical production budgets, rely on consumer-grade microphones and home recording setups, and cannot afford freelance editors ($50-100/episode) or professional software subscriptions.
+
+Today: They cope by spending their limited free time in Audacity or Adobe Audition for audio repair, using Otter.ai or Trint for automated transcripts (which require 50%+ manual correction due to technical terminology, accents, and background noise), manually timestamps chapters in their podcast player's show notes, and some experiment with Descript's subscription tier ($24/month) while worrying about voice data privacy and cloud storage costs.
+
+Alternatives: 
+1. Descript - offers powerful AI transcript editing and vocal isolation but requires ongoing $24-30/month subscription, stores content on cloud servers (privacy concern for many podcasters), and limits deep customization for local hardware setups; free tier severely limits monthly transcription minutes.
+2. Audacity + manual workflow - completely free but demands 3-4 hours per episode of manual editing, provides zero automated show notes or chapter marker generation, and has no built-in AI enhancement features without complex plugin chains that still require manual intervention.
+
+Why this wins: A completely local, offline-first approach that runs Whisper ASR on the podcaster's own hardware for free, accurate transcripts; open-source vocal isolation (e.g., Pyannote/BCN) for noise reduction and voice enhancement without sending audio to any server; automated chapter markers generated from transcript key topics and sentiment boundaries; and ready-to-use show note templates that extract episode summaries, key quotes, and resource links directly from the transcript — all with zero ongoing costs, complete privacy since no data leaves the user's machine, and full customization for any podcast format, all documented in plain English for beginners.
+
+VERDICT: BUILD

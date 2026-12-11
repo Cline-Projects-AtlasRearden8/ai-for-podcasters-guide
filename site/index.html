@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local AI for Podcast Production - The Massive AI Manual</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Local AI for Podcast Production</h1>
+            <p class="subtitle">A beginner's guide to using local AI for recording enhancement, show notes, chapter markers, and audience growth — all offline</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <h2>Welcome</h2>
+            <p>Discover how to transform your podcast production workflow using completely local AI tools. No subscriptions. No cloud dependencies. Just you, your microphone, and powerful open-source software running on your own hardware.</p>
+        </section>
+
+        <section class="features">
+            <h2>What You'll Learn</h2>
+            <ul>
+                <li><strong>Recording Enhancement:</strong> Noise reduction and vocal isolation using open-source models like HTDemucs and Pyannote — all running locally on your laptop.</li>
+                <li><strong>Automated Show Notes:</strong> Extract episode summaries, key quotes, and resource links from your transcript using local language models.</li>
+                <li><strong>Chapter Markers:</strong> Generate WebVTT chapter markers from transcript topic boundaries so listeners can navigate your episodes.</li>
+                <li><strong>Audience Growth:</strong> AI-assisted research, SEO show notes, and outreach templates — all with privacy-respecting local AI.</li>
+            </ul>
+        </section>
+
+        <section="quickstart">
+            <h2>Quick Start</h2>
+            <ol>
+                <li>Clone this repository: <code>git clone https://github.com/dylanasdale/ai-podcast-guide.git</code></li>
+                <li>Install dependencies: <code>pip install -r requirements.txt</code></li>
+                <li>Transcribe your episode: <code>whisper ./episode.mp3 --model small --output_format srt --output_dir ./transcripts</code></li>
+                <li>Enhance audio: <code>python ./enhance-audio.py ./episode.mp3 ./enhanced-episode.mp3</code></li>
+                <li>Generate show notes: <code>python ./generate-shownotes.py ./transcripts/episode.srt ./shownotes.md</code></li>
+                <li>Build static site: <code>make build</code></li>
+            </ol>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Asdale Dynamics, LLC. Built with local AI for podcasters, by podcasters.</p>
+            <p><a href="https://dylanascale.github.io">More guides at dylanasdale.github.io</a></p>
+        </div>
+    </footer>
+
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; margin: 0; padding: 0; color: #333; }
+        header { background: #f8f9fa; padding: 2rem; text-align: center; }
+        header h1 { margin: 0; font-size: 2.2rem; }
+        header .subtitle { color: #666; margin-top: 0.5rem; }
+        main { max-width: 800px; margin: 0 auto; padding: 2rem; }
+        h2 { color: #2c3e50; border-bottom: 2px solid #eee; padding-bottom: 0.5rem; }
+        ul { line-height: 1.8; }
+        li { margin-bottom: 0.5rem; }
+        ol { counter-reset: ol; }
+        ol li { counter-increment: ol; margin-bottom: 0.5rem; }
+        ol li::before { content: counter(ol); background: #3498db; color: white; padding: 0.2rem 0.5rem; border-radius: 4px; margin-right: 0.5rem; }
+        footer { background: #f8f9fa; text-align: center; padding: 2rem; margin-top: 3rem; color: #666; font-size: 0.9rem; }
+        .container { padding: 0 1rem; }
+    </style>
+</body>
+</html>

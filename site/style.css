@@ -1,0 +1,10 @@
+body { font-family: system-ui, sans-serif; line-height: 1.6; margin: 0; padding: 0; color: #333; }
+header { background: #f8f9fa; padding: 2rem; text-align: center; }
+header h1 { margin: 0; font-size: 2.2rem; }
+header .subtitle { color: #666; margin-top: 0.5rem; }
+main { max-width: 800px; margin: 0 auto; padding: 2rem; }
+h2 { color: #2c3e50; border-bottom: 2px solid #eee; padding-bottom: 0.5rem; }
+ul { line-height: 1.8; }
+li { margin-bottom: 0.5rem; }
+footer { background: #f8f9fa; text-align: center; padding: 2rem; margin-top: 3rem; color: #666; font-size: 0.9rem; }
+.container { padding: 0 1rem; }

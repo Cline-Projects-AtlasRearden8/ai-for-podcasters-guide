@@ -1,0 +1,9 @@
+# Core dependencies for local AI podcast production
+openai-whisper
+ffmpeg-python
+numpy
+scipy
+soundfile
+pyannote.audio
+demucs
+pyloudnorm
